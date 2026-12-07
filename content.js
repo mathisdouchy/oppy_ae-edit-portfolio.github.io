@@ -59,6 +59,26 @@ window.OPPY = {
      format: "9:16" (vertical), "1:1" (square) or "16:9" (widescreen) */
   edits: [
     {
+      title: "Chat Control",
+      client: "Mees Wijnants",
+      description: "A sharp explainer on the EU's chat-control plans, shot in a grand old hall. Macro b-roll, courtroom and protest footage cut on the beat, with clean white captions keeping the argument easy to follow.",
+      format: "9:16",
+      duration: "0:40",
+      tags: ["Commentary", "B-roll storytelling"],
+      video: "videos/mees-wijnants-76.mp4",
+      poster: "posters/mees-wijnants-76.jpg",
+    },
+    {
+      title: "Follow the Money",
+      client: "Mees Wijnants",
+      description: "A fast-paced take on money, aid and lobbying. Stock b-roll lands on every key word, while warm interior tones and steady captions hold a complex story together in forty seconds.",
+      format: "9:16",
+      duration: "0:41",
+      tags: ["Commentary", "Kinetic captions"],
+      video: "videos/mees-wijnants-78.mp4",
+      poster: "posters/mees-wijnants-78.jpg",
+    },
+    {
       title: "Where It Started",
       client: "Jonathan Krispijn",
       description: "A raw, face-to-camera monologue turned into a tight story arc — punch-in framing, word-by-word amber captions and a cold open borrowed from a podcast moment.",
