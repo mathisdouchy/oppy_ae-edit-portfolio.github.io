@@ -1,6 +1,7 @@
 /* Oppy — renders content.js into the page. You normally don't need to edit this file. */
 (function () {
   var C = window.OPPY;
+  var NC = !!window.OPPY_NO_CONTACT; // contact-free page (used for Upwork: /work)
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
@@ -55,10 +56,13 @@
   $("#aboutText").innerHTML = C.about.paragraphs.map(function (p, i) {
     return '<p class="rv' + (i === 0 ? " first" : "") + '" style="--d:' + i * 70 + 'ms">' + esc(p) + '</p>';
   }).join("");
-  $("#metaList").innerHTML = [["Based in", C.location], ["Tools", C.tool], ["Email", '<a class="u" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a>']]
+  var metaRows = [["Based in", C.location], ["Tools", C.tool]];
+  if (!NC) metaRows.push(["Email", '<a class="u" href="mailto:' + esc(C.email) + '">' + esc(C.email) + '</a>']);
+  $("#metaList").innerHTML = metaRows
     .map(function (r, i) { return '<div><span>' + r[0] + '</span><span>' + (i === 2 ? r[1] : esc(r[1])) + '</span></div>'; }).join("");
   var prof = $("#profile");
-  if (socials.length) prof.href = socials[0].href; else { prof.href = "#contact"; prof.removeAttribute("target"); }
+  if (NC) { prof.href = "#work"; prof.removeAttribute("target"); }
+  else if (socials.length) prof.href = socials[0].href; else { prof.href = "#contact"; prof.removeAttribute("target"); }
 
   // Process
   $("#steps").innerHTML = C.process.map(function (s, i) {
@@ -66,9 +70,11 @@
   }).join("");
 
   // Contact
+  if (!NC) {
   $("#contactBtns").innerHTML = '<a class="btn-dark" href="' + mail + '">Start a project ↗</a>' +
     socials.map(function (s) { return '<a class="btn" href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.label) + ' ↗</a>'; }).join("");
   var el = $("#emailLink"); el.href = "mailto:" + C.email; el.textContent = C.email;
+  }
 
   // ---- Video player: the video is only created when opened and fully removed on close ----
   var modal = $("#modal"), media = $("#mMedia"), lastFocus = null;
