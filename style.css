@@ -7,6 +7,7 @@
 :root {
   --bg: #f6f6f7; --p: #ffffff; --p2: #efeff1; --b: #dcdce0; --bh: #b5b5bc; --t: #111111; --m: #66666d;
   --shadow: 0 .6rem 1.9rem rgba(0,0,0,.08);
+  --acc: #ff4d2e;
   --e: cubic-bezier(.22,1,.36,1);
   --gut: clamp(16px, 3.2vw, 128px);          /* side padding, grows on wide screens */
   --display: "Space Grotesk", system-ui, sans-serif;
@@ -54,8 +55,9 @@ p { margin: 0; }
 .top.scrolled { border-bottom-color: var(--b); }
 .top-in { display: flex; align-items: center; gap: 2rem; height: 4.8rem; }
 .brand { display: flex; align-items: center; gap: .65rem; font: 600 1.45rem var(--display); letter-spacing: -.02em; flex: none; }
-.mark { width: 1.7rem; height: 1.7rem; border-radius: .5rem; background: var(--t); display: grid; place-items: center; }
-.mark i { width: .72rem; height: .72rem; border-radius: 50%; border: .18rem solid var(--bg); }
+.mark { width: 2rem; height: 2rem; display: block; color: var(--t); }
+.mark svg, .avatar svg { display: block; width: 100%; height: 100%; }
+.acc { color: var(--acc); }
 .tag { font: 600 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--m); border: 1px solid var(--b); background: var(--p2); border-radius: 99px; padding: .25rem .65rem; }
 .links { flex: 1; display: flex; justify-content: center; gap: 2.8rem; }
 .links a:hover { color: var(--t); }
@@ -135,7 +137,7 @@ p { margin: 0; }
 /* About */
 .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 5vw, 9rem); }
 .profile { display: flex; align-items: center; gap: 1rem; padding: 1rem; margin-top: 2.6rem; max-width: 26rem; }
-.avatar { width: 3.6rem; height: 3.6rem; flex: none; display: grid; place-items: center; border-radius: 1rem; border: 1px solid var(--b); background: var(--p2); font: 600 1.6rem var(--display); }
+.avatar { width: 3.6rem; height: 3.6rem; flex: none; display: grid; place-items: center; border-radius: 1rem; border: 1px solid var(--b); background: var(--p2); padding: .45rem; color: var(--t); }
 .profile b { display: block; font: 500 1.2rem var(--display); }
 .about-r { padding-top: 2.2rem; max-width: 60rem; }
 .about-r p { margin-bottom: 1.3rem; color: var(--m); font-size: 1.05rem; }

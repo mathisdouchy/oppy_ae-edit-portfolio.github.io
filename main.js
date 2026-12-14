@@ -18,7 +18,7 @@
   setAll("[data-about-dark]", C.about.headlineDark);
   setAll("[data-about-muted]", C.about.headlineMuted);
   $("#year").textContent = new Date().getFullYear();
-  document.title = C.brand + " — " + C.role;
+  document.title = C.brand + " — " + (C.slogan ? C.slogan.replace(/\.$/, "") : C.role);
 
   // Hero index list
   $("#indexList").innerHTML = C.edits.map(function (e, i) {
